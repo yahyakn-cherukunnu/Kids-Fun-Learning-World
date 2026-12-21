@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ ui_lang|default:'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vegetable Learning Game | Kids Fun Learning World 🌈</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/vegetables.css' %}">
+    {% include "partials/pwa_head.html" %}
+</head>
+<body class="veg-body">
+    <canvas id="celebrationCanvas" class="celebration-canvas" aria-hidden="true"></canvas>
+
+    <div class="veg-wrap">
+        <header class="veg-topbar">
+            <a href="{% url 'core:home' %}" class="v-pill">&larr; Home</a>
+            <div class="v-stats">
+                <button type="button" id="voiceToggleBtn" class="v-pill v-voice-toggle" aria-pressed="true">
+                    🗣️ Voice: ON
+                </button>
+                <div class="v-pill v-stars" aria-label="Vegetable Stars">
+                    <span aria-hidden="true">⭐</span>
+                    <span id="vegStarsCount">0</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="veg-card">
+            <p class="veg-greeting">Yummy veggie time, <strong>{{ child_name }}</strong>! 🥕</p>
+            <h1 id="vegPrompt" class="veg-prompt">Can you find the carrot?</h1>
+
+            <div class="veg-audio-row">
+                <button type="button" id="replayVoiceBtn" class="v-btn-voice">
+                    🔊 Replay Voice
+                </button>
+            </div>
+
+            <!-- 4 Random Vegetable Illustration Choices -->
+            <div id="vegChoicesGrid" class="veg-choices" role="group" aria-label="Vegetable choices"></div>
+
+            <!-- Feedback Banner -->
+            <div id="vegFeedback" class="veg-feedback is-hidden" aria-live="polite">
+                <div id="vegFeedbackTitle" class="veg-feedback-title"></div>
+                <div id="vegFeedbackText" class="veg-feedback-text"></div>
+            </div>
+
+            <!-- Happy Reveal Card -->
+            <div id="vegReveal" class="veg-reveal is-hidden">
+                <div id="vegRevealArt" class="veg-reveal-art" aria-hidden="true"></div>
+                <div class="veg-reveal-info">
+                    <div id="vegRevealName" class="veg-reveal-name"></div>
+                    <p id="vegRevealFact" class="veg-reveal-fact"></p>
+                </div>
+            </div>
+
+            <!-- Next Question Button -->
+            <div class="veg-actions">
+                <button type="button" id="nextVegBtn" class="v-btn-next is-hidden">
+                    Next Question ➜
+                </button>
+            </div>
+        </main>
+        {% include "partials/site_footer.html" %}
+    </div>
+
+    <script>
+        window.VEGETABLES_CONFIG = {
+            vegetables: {{ vegetables_json|safe }},
+            defaultVoiceEnabled: {{ audio_settings.voice_enabled|yesno:"true,false" }},
+            defaultVolume: {{ audio_settings.volume|default:75 }}
+        };
+    </script>
+    <script src="{% static 'js/kflw_store.js' %}"></script>
+    <script src="{% static 'js/vegetables.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ ui_lang|default:'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alphabet Game | Kids Fun Learning World 🌈</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/alphabet.css' %}">
+    {% include "partials/pwa_head.html" %}
+</head>
+<body class="alpha-body">
+    <canvas id="celebrationCanvas" class="celebration-canvas" aria-hidden="true"></canvas>
+
+    <div class="alpha-wrap">
+        <header class="alpha-topbar">
+            <a href="{% url 'core:home' %}" class="a-pill a-home">&larr; Home</a>
+            <div class="a-stats">
+                <div class="a-pill a-progress">
+                    <span aria-hidden="true">🔤</span>
+                    <span id="masteredCount">{{ mastered_count }}</span> / {{ total_letters }}
+                </div>
+                <a href="{% url 'rewards:index' %}" class="a-pill a-stars" aria-label="Total Stars">
+                    <span aria-hidden="true">⭐</span>
+                    <span id="totalStars">{{ total_stars }}</span>
+                </a>
+            </div>
+        </header>
+
+        <main class="alpha-card">
+            <p class="alpha-greeting">Let's play, <strong id="alphaChildName">{{ child_name }}</strong>! 🌈</p>
+
+            <h1 id="questionPrompt" class="alpha-prompt">{{ question.prompt }}</h1>
+
+            <div class="alpha-audio-row">
+                <button type="button" id="speakPromptBtn" class="a-btn-voice">
+                    🔊 Hear Question
+                </button>
+            </div>
+
+            <!-- 4 Large Colourful Answer Buttons -->
+            <div id="choicesGrid" class="choices-grid" role="group" aria-label="Answer choices">
+                {% for choice in question.choices %}
+                    <button type="button"
+                            class="choice-btn"
+                            data-letter="{{ choice.uppercase }}"
+                            style="--btn-color: {{ choice.color }};">
+                        <span class="letter-upper">{{ choice.uppercase }}</span>
+                        <span class="letter-lower">{{ choice.lowercase }}</span>
+                    </button>
+                {% endfor %}
+            </div>
+
+            <!-- Feedback Banner -->
+            <div id="feedbackBox" class="feedback-box is-hidden" aria-live="polite">
+                <div id="feedbackTitle" class="feedback-title"></div>
+                <div id="feedbackText" class="feedback-text"></div>
+            </div>
+
+            <!-- Cartoon Illustration Reveal (shown on correct answer) -->
+            <div id="revealCard" class="reveal-card is-hidden">
+                <div id="revealEmoji" class="reveal-emoji" aria-hidden="true"></div>
+                <div class="reveal-info">
+                    <div id="revealLetters" class="reveal-letters"></div>
+                    <div id="revealWord" class="reveal-word"></div>
+                </div>
+                <button type="button" id="replayWordBtn" class="a-btn-replay">
+                    🔊 Say Word
+                </button>
+            </div>
+
+            <!-- Next Question Button -->
+            <div class="alpha-actions">
+                <button type="button" id="nextQuestionBtn" class="a-btn-next is-hidden">
+                    Next Question ➜
+                </button>
+            </div>
+        </main>
+        {% include "partials/site_footer.html" %}
+    </div>
+
+    <script>
+        window.ALPHABET_CONFIG = {
+            csrfToken: "{{ csrf_token }}",
+            answerUrl: "{% url 'alphabet:check_answer' %}",
+            nextUrl: "{% url 'alphabet:next_question' %}",
+            initialQuestion: {{ question_json|safe }},
+            voiceEnabled: {{ audio_settings.voice_enabled|yesno:"true,false" }},
+            soundEffects: {{ audio_settings.sound_effects|yesno:"true,false" }},
+            volume: {{ audio_settings.volume|default:75 }}
+        };
+    </script>
+    <script src="{% static 'js/kflw_store.js' %}"></script>
+    <script src="{% static 'js/alphabet.js' %}"></script>
+</body>
+</html>

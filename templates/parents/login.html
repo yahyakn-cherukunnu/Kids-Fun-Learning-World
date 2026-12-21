@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Login | Kids Fun Learning World</title>
+    <link rel="stylesheet" href="{% static 'css/parents.css' %}">
+    {% include "partials/pwa_head.html" %}
+</head>
+<body class="parents-body">
+    <div class="parents-wrap">
+        <div class="parents-topbar">
+            <a href="{% url 'core:home' %}" class="p-nav-btn">&larr; Back to Kids World</a>
+        </div>
+
+        <div class="p-card">
+            <div class="p-header">
+                <div>
+                    <h1 class="p-title">🔒 Parent Verification</h1>
+                    <p class="p-subtitle">Sign in to manage your child's name, language, and audio settings.</p>
+                </div>
+            </div>
+
+            {% if messages %}
+                <div class="p-messages">
+                    {% for message in messages %}
+                        <div class="p-msg p-msg-{{ message.tags|default:'info' }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="post" class="form-grid" novalidate>
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <div class="p-msg p-msg-error">
+                        {% for err in form.non_field_errors %}{{ err }}{% endfor %}
+                    </div>
+                {% endif %}
+
+                <div class="field-group">
+                    <label class="field-label" for="{{ form.username.id_for_label }}">Parent Username</label>
+                    {{ form.username }}
+                    {% for err in form.username.errors %}<p class="field-error">{{ err }}</p>{% endfor %}
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="{{ form.password.id_for_label }}">Password</label>
+                    {{ form.password }}
+                    {% for err in form.password.errors %}<p class="field-error">{{ err }}</p>{% endfor %}
+                </div>
+
+                <button type="submit" class="p-btn p-btn-primary">Unlock Parent Settings</button>
+            </form>
+
+            <p class="auth-footer">
+                First time here? <a href="{% url 'parents:signup' %}">Create a Parent Account</a>
+            </p>
+        </div>
+        {% include "partials/site_footer.html" %}
+    </div>
+</body>
+</html>

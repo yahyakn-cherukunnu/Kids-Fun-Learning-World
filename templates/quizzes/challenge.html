@@ -1,0 +1,158 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Kids Challenge | Kids Fun Learning World 🌈</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/quizzes.css' %}">
+    {% include "partials/pwa_head.html" %}
+</head>
+<body class="qz-body">
+    <canvas id="celebrationCanvas" class="celebration-canvas" aria-hidden="true"></canvas>
+
+    <!-- Floating Balloons (shown on Grand Celebration) -->
+    <div id="balloonsLayer" class="balloons-layer is-hidden" aria-hidden="true">
+        <div class="c-balloon cb-1"></div>
+        <div class="c-balloon cb-2"></div>
+        <div class="c-balloon cb-3"></div>
+        <div class="c-balloon cb-4"></div>
+        <div class="c-balloon cb-5"></div>
+    </div>
+
+    <div class="qz-wrap">
+        <header class="qz-topbar">
+            <a href="{% url 'core:home' %}" class="q-pill">&larr; Home</a>
+            <div class="q-top-stats">
+                <button type="button" id="voiceToggleBtn" class="q-pill q-voice-btn" aria-pressed="true">
+                    🗣️ Voice: ON
+                </button>
+                <div class="q-pill q-stars" aria-label="Total Accumulated Stars">
+                    <span>⭐</span>
+                    <span id="topStarsCount">{{ server_stars }}</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- SETUP SCREEN: Select Quiz Length -->
+        <section id="setupScreen" class="qz-card qz-setup">
+            <div class="hero-emoji-row" aria-hidden="true">🏆 🌈 ⭐</div>
+            <h1 class="qz-title">Super Kids Challenge</h1>
+            <p class="qz-subtitle">
+                Mix of English ABCs, Numbers, Animal Sounds, Vegetables, Arabic Letters &amp; Arabic Numbers!
+                <span class="bank-pill">{{ total_bank_count }} questions ready</span>
+            </p>
+
+            <h2 class="setup-heading">Choose Your Challenge Length</h2>
+            <div class="length-grid">
+                <button type="button" class="length-card lc-quick" data-length="5">
+                    <span class="lc-num">5</span>
+                    <span class="lc-title">Quick Challenge</span>
+                    <span class="lc-sub">5 fun questions</span>
+                </button>
+                <button type="button" class="length-card lc-fun" data-length="10">
+                    <span class="lc-num">10</span>
+                    <span class="lc-title">Fun Challenge</span>
+                    <span class="lc-sub">10 mixed questions</span>
+                </button>
+                <button type="button" class="length-card lc-super" data-length="20">
+                    <span class="lc-num">20</span>
+                    <span class="lc-title">Super Challenge</span>
+                    <span class="lc-sub">20 superstar questions</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ACTIVE QUIZ SCREEN -->
+        <section id="quizScreen" class="qz-card is-hidden" aria-live="polite">
+            <div class="score-strip">
+                <div class="score-chip">Q <strong id="qCurrent">1</strong>/<strong id="qTotal">5</strong></div>
+                <div class="score-chip chip-ok">✅ <strong id="qCorrect">0</strong></div>
+                <div class="score-chip chip-bad">❌ <strong id="qIncorrect">0</strong></div>
+                <div class="score-chip chip-score">🎯 Score: <strong id="qScore">0</strong></div>
+                <div class="score-chip chip-star">⭐ <strong id="qStars">0</strong></div>
+            </div>
+
+            <div class="q-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+                <div id="qProgressBar" class="q-progress-fill"></div>
+            </div>
+
+            <div id="qCategoryBadge" class="q-category-badge">Category</div>
+            <h2 id="qPrompt" class="q-prompt">Question</h2>
+
+            <div class="q-audio-row">
+                <button type="button" id="qReplayBtn" class="q-btn-voice">🔊 Replay Voice</button>
+                <button type="button" id="qAnimalSoundBtn" class="q-btn-animal is-hidden">🐾 Play Animal Sound</button>
+            </div>
+
+            <div id="qChoicesGrid" class="q-choices" role="group" aria-label="Answer choices"></div>
+
+            <div id="qFeedback" class="q-feedback is-hidden">
+                <div id="qFeedbackTitle" class="qf-title"></div>
+                <div id="qFeedbackText" class="qf-text"></div>
+            </div>
+
+            <div class="q-next-wrap">
+                <button type="button" id="qNextBtn" class="q-btn-next is-hidden">Next Question ➜</button>
+            </div>
+        </section>
+
+        <!-- GRAND CELEBRATION & FINAL RESULT SCREEN -->
+        <section id="resultScreen" class="qz-card result-card is-hidden" aria-labelledby="celebHeading">
+            <div class="happy-animals" aria-hidden="true">
+                <span class="ha-item ha-1">🦁</span>
+                <span class="ha-item ha-2">🐰</span>
+                <span class="ha-item ha-trophy">🏆</span>
+                <span class="ha-item ha-3">🐻</span>
+                <span class="ha-item ha-4">🐘</span>
+            </div>
+
+            <h2 id="celebHeading" class="celeb-title">🎉 Grand Celebration! 🎉</h2>
+            <p id="celebMessage" class="celeb-message"></p>
+
+            <div class="celeb-voice-row">
+                <button type="button" id="replayCelebVoiceBtn" class="q-btn-voice">🔊 Replay Voice</button>
+            </div>
+
+            <div class="result-stats-grid">
+                <div class="r-stat"><span class="r-label">Child's Name</span><strong id="rChildName">Superstar</strong></div>
+                <div class="r-stat"><span class="r-label">Total Questions</span><strong id="rTotal">0</strong></div>
+                <div class="r-stat r-ok"><span class="r-label">Correct</span><strong id="rCorrect">0</strong></div>
+                <div class="r-stat r-bad"><span class="r-label">Incorrect</span><strong id="rIncorrect">0</strong></div>
+                <div class="r-stat r-pct"><span class="r-label">Final Score</span><strong id="rPercent">0%</strong></div>
+                <div class="r-stat r-star"><span class="r-label">Stars Earned</span><strong id="rQuizStars">0</strong></div>
+                <div class="r-stat r-star"><span class="r-label">Total Stars</span><strong id="rTotalStars">0</strong></div>
+            </div>
+
+            <div class="r-achievements-box">
+                <h3 class="r-ach-title">🏅 Achievements Earned</h3>
+                <div id="rBadgesList" class="r-badges-list"></div>
+            </div>
+
+            <div class="result-actions">
+                <button type="button" id="playAgainBtn" class="r-btn r-btn-play">🔄 Play Again</button>
+                <button type="button" id="replayCelebBtn" class="r-btn r-btn-celeb">🎆 Replay Celebration</button>
+                <a href="{% url 'core:home' %}" class="r-btn r-btn-home">🏠 Return Home</a>
+            </div>
+        </section>
+        {% include "partials/site_footer.html" %}
+    </div>
+
+    <script>
+        window.CHALLENGE_CONFIG = {
+            questionBank: {{ question_bank_json|safe }},
+            savedChildName: "{{ saved_child_name|escapejs }}",
+            serverStars: {{ server_stars }},
+            defaultVoiceEnabled: {{ audio_settings.voice_enabled|yesno:"true,false" }},
+            defaultSfxEnabled: {{ audio_settings.sound_effects|yesno:"true,false" }},
+            defaultVolume: {{ audio_settings.volume|default:75 }}
+        };
+    </script>
+    <script src="{% static 'js/kflw_store.js' %}"></script>
+    <script src="{% static 'js/kflw_audio.js' %}"></script>
+    <script src="{% static 'js/quizzes.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline | Kids Fun Learning World 🌈</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <style>
+        .offline-box {
+            max-width: 520px;
+            margin: 10vh auto 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            border: 5px solid #ffffff;
+            border-radius: 32px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 12px 0 rgba(132, 160, 214, 0.4), 0 22px 40px rgba(44, 33, 80, 0.14);
+        }
+        .offline-emoji { font-size: 4rem; margin-bottom: 0.5rem; }
+        .offline-title { margin: 0 0 0.5rem; font-size: 1.8rem; font-weight: 900; color: #2c2150; }
+        .offline-text { margin: 0 0 1.4rem; color: #54467c; font-weight: 700; line-height: 1.5; }
+    </style>
+</head>
+<body class="kids-world-body">
+    <div class="world-wrapper">
+        <div class="offline-box">
+            <div class="offline-emoji" aria-hidden="true">☁️🌈</div>
+            <h1 class="offline-title">You Are Offline</h1>
+            <p class="offline-text">
+                Oops! There is no internet connection right now. Please reconnect to keep playing all games in Kids Fun Learning World!
+            </p>
+            <a href="/" class="btn-start-learning">🔄 Try Again</a>
+        </div>
+        {% include "partials/site_footer.html" %}
+    </div>
+</body>
+</html>

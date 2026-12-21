@@ -1,0 +1,116 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ ui_lang|default:'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Learning World | Kids Fun Learning World 🌈</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/animals.css' %}">
+    {% include "partials/pwa_head.html" %}
+</head>
+<body class="animals-body">
+    <canvas id="celebrationCanvas" class="celebration-canvas" aria-hidden="true"></canvas>
+
+    <div class="aw-wrap">
+        <header class="aw-topbar">
+            <a href="{% url 'core:home' %}" class="aw-pill">&larr; Home</a>
+            <div class="aw-stats">
+                <button type="button" id="voiceToggleBtn" class="aw-pill aw-toggle-btn" aria-pressed="true">
+                    🗣️ Voice: ON
+                </button>
+                <div class="aw-pill aw-stars" aria-label="Animal Stars">
+                    <span aria-hidden="true">⭐</span>
+                    <span id="animalStarsCount">0</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="aw-hero">
+            <h1 class="aw-title">🐾 Animal Learning World</h1>
+            <p class="aw-subtitle">Tap any animal to hear its real sound, then play the Sound Guessing Game!</p>
+
+            <div class="mode-tabs" role="tablist" aria-label="Animal modes">
+                <button type="button" id="tabLearn" class="mode-tab is-active" role="tab" aria-selected="true">
+                    📚 Learn Animals (9)
+                </button>
+                <button type="button" id="tabGame" class="mode-tab" role="tab" aria-selected="false">
+                    🎮 Sound Guessing Game
+                </button>
+            </div>
+
+            <div id="audioStatus" class="audio-status is-hidden" role="status" aria-live="polite"></div>
+        </section>
+
+        <!-- Section 1: Learn All 9 Animals -->
+        <main id="learnSection" class="animals-grid" aria-label="Learn 9 animals">
+            {% for animal in animals %}
+                <article class="animal-card"
+                         data-slug="{{ animal.slug }}"
+                         style="--accent: {{ animal.color }}; --card-bg: {{ animal.bg }};">
+                    <div class="animal-illustration" data-action="sound" role="button" tabindex="0"
+                         aria-label="Hear {{ animal.name }} sound">
+                        {{ animal.emoji }}
+                    </div>
+                    <h2 class="animal-name">{{ animal.name }}</h2>
+                    <span class="animal-sound-label">{{ animal.sound_label }}</span>
+                    <p class="animal-fact">{{ animal.fact }}</p>
+                    <div class="animal-btn-row">
+                        <button type="button" class="a-btn a-btn-sound" data-action="sound">
+                            🔊 Play Sound
+                        </button>
+                        <button type="button" class="a-btn a-btn-replay" data-action="replay">
+                            🔁 Replay
+                        </button>
+                        <button type="button" class="a-btn a-btn-name" data-action="name">
+                            🗣️ Say "{{ animal.name }}"
+                        </button>
+                    </div>
+                </article>
+            {% endfor %}
+        </main>
+
+        <!-- Section 2: Sound Guessing Game -->
+        <section id="gameSection" class="game-panel is-hidden" aria-labelledby="gamePrompt">
+            <h2 id="gamePrompt" class="game-prompt">Which animal makes this sound?</h2>
+
+            <div class="game-audio-controls">
+                <button type="button" id="playQuizSoundBtn" class="game-sound-btn">
+                    🔊 Play Animal Sound
+                </button>
+                <button type="button" id="replayQuizSoundBtn" class="game-replay-btn">
+                    🔁 Replay Sound
+                </button>
+            </div>
+
+            <div id="gameAudioStatus" class="audio-status is-hidden" role="status" aria-live="polite"></div>
+
+            <div id="gameChoicesGrid" class="game-choices" role="group" aria-label="Choose the animal"></div>
+
+            <div id="gameFeedback" class="game-feedback is-hidden" aria-live="polite">
+                <div id="gameFeedbackTitle" class="feedback-title"></div>
+                <div id="gameFeedbackDetail" class="feedback-detail"></div>
+            </div>
+
+            <div>
+                <button type="button" id="nextQuestionBtn" class="game-next-btn is-hidden">
+                    Next Question ➜
+                </button>
+            </div>
+        </section>
+        {% include "partials/site_footer.html" %}
+    </div>
+
+    <script>
+        window.ANIMALS_CONFIG = {
+            animals: {{ animals_json|safe }},
+            defaultVoiceEnabled: {{ audio_settings.voice_enabled|yesno:"true,false" }},
+            defaultVolume: {{ audio_settings.volume|default:75 }}
+        };
+    </script>
+    <script src="{% static 'js/kflw_store.js' %}"></script>
+    <script src="{% static 'js/animals.js' %}"></script>
+</body>
+</html>

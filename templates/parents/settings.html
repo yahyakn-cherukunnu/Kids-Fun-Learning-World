@@ -1,0 +1,159 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Settings | Kids Fun Learning World</title>
+    <link rel="stylesheet" href="{% static 'css/parents.css' %}">
+    {% include "partials/pwa_head.html" %}
+</head>
+<body class="parents-body">
+    <div class="parents-wrap">
+        <div class="parents-topbar">
+            <a href="{% url 'core:home' %}" class="p-nav-btn">&larr; Back to Kids World</a>
+            <form method="post" action="{% url 'parents:logout' %}" style="margin:0;">
+                {% csrf_token %}
+                <button type="submit" class="p-nav-btn">🔓 Sign Out ({{ request.user.username }})</button>
+            </form>
+        </div>
+
+        <!-- Client Feedback Banner (Multi-profile localStorage CRUD) -->
+        <div id="lsMessageBox" class="p-messages" style="display:none;" aria-live="polite"></div>
+
+        <!-- Multiple Child Profiles Manager (Browser localStorage) -->
+        <section class="p-card" aria-labelledby="profilesHeading">
+            <div class="p-header">
+                <div>
+                    <h1 id="profilesHeading" class="p-title">👨‍👩‍👧 Child Profiles</h1>
+                    <p class="p-subtitle">Create, select, edit, or delete profiles. Each child's stars, achievements, and progress are stored separately in browser localStorage.</p>
+                </div>
+            </div>
+
+            <div id="profilesList" class="profiles-list"></div>
+
+            <div class="field-group">
+                <label class="field-label" for="newChildName">➕ Add a New Child Profile</label>
+                <div class="add-profile-row">
+                    <input type="text" id="newChildName" class="form-input" maxlength="50" placeholder="Enter child's name (e.g. Amina)">
+                    <select id="newChildLang" class="form-select" aria-label="Preferred language">
+                        <option value="en">English</option>
+                        <option value="ar">Arabic (العربية)</option>
+                    </select>
+                    <button type="button" id="addProfileBtn" class="p-btn p-btn-save" style="flex:0 0 auto;">Add Profile</button>
+                </div>
+                <p id="addProfileError" class="field-error" style="display:none;"></p>
+            </div>
+        </section>
+
+        <!-- Active Profile Settings Editor -->
+        <div class="p-card">
+            <div class="p-header">
+                <div>
+                    <h2 class="p-title">⚙️ Active Profile Settings</h2>
+                    <p class="p-subtitle">Editing settings for <strong id="activeChildTitle">{{ profile.child_name }}</strong>.</p>
+                </div>
+                <div class="stars-badge">⭐ <span id="activeStarsCount">{{ profile.total_stars }}</span> Stars</div>
+            </div>
+
+            {% if messages %}
+                <div class="p-messages">
+                    {% for message in messages %}
+                        <div class="p-msg p-msg-{{ message.tags|default:'info' }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="post" id="settingsForm" class="form-grid" novalidate>
+                {% csrf_token %}
+
+                <div class="field-group">
+                    <label class="field-label" for="{{ form.child_name.id_for_label }}">👶 Child's Name</label>
+                    {{ form.child_name }}
+                    {% for err in form.child_name.errors %}<p class="field-error">{{ err }}</p>{% endfor %}
+                    <p class="field-help">Shown automatically on the homepage and across learning pages.</p>
+                </div>
+
+                <div class="field-group">
+                    <label class="field-label" for="{{ form.preferred_language.id_for_label }}">🌍 Preferred Language</label>
+                    {{ form.preferred_language }}
+                    {% for err in form.preferred_language.errors %}<p class="field-error">{{ err }}</p>{% endfor %}
+                </div>
+
+                <div class="toggle-list">
+                    <div class="toggle-row">
+                        <div class="toggle-info">
+                            <strong>🎵 Background Music</strong>
+                            <span>Play cheerful background tunes during games</span>
+                        </div>
+                        <label class="toggle-switch" aria-label="Toggle Background Music">
+                            {{ form.background_music }}
+                            <span class="toggle-track"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-row">
+                        <div class="toggle-info">
+                            <strong>🗣️ Voice Narration</strong>
+                            <span>Read letters, numbers, and words out loud</span>
+                        </div>
+                        <label class="toggle-switch" aria-label="Toggle Voice Narration">
+                            {{ form.voice_enabled }}
+                            <span class="toggle-track"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-row">
+                        <div class="toggle-info">
+                            <strong>🔔 Sound Effects</strong>
+                            <span>Play happy chimes when winning stars</span>
+                        </div>
+                        <label class="toggle-switch" aria-label="Toggle Sound Effects">
+                            {{ form.sound_effects }}
+                            <span class="toggle-track"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="volume-box">
+                    <div class="volume-head">
+                        <label for="{{ form.volume.id_for_label }}">🔊 Volume Control</label>
+                        <span class="volume-value" id="volumeValue">{{ profile.volume }}%</span>
+                    </div>
+                    {{ form.volume }}
+                    {% for err in form.volume.errors %}<p class="field-error">{{ err }}</p>{% endfor %}
+                </div>
+
+                <div class="p-actions">
+                    <button type="submit" class="p-btn p-btn-save">💾 Save Settings</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="danger-zone">
+            <h2>🔄 Reset Active Profile Progress</h2>
+            <p>Resetting clears <strong id="resetChildName">{{ profile.child_name }}</strong>'s stars, achievements, and learning progress back to 0. Confirmation is required.</p>
+            <div class="p-actions" style="margin-top:0.75rem;">
+                <button type="button" id="resetLocalProgressBtn" class="p-btn p-btn-danger">Reset This Child's Progress</button>
+                <a href="{% url 'parents:reset_progress' %}" class="p-nav-btn">Server Reset (if used)</a>
+            </div>
+        </div>
+
+        <p class="meta-note">Last updated: {{ profile.updated_at|date:"M d, Y H:i" }}</p>
+        {% include "partials/site_footer.html" %}
+    </div>
+
+    <script>
+        window.PARENTS_SEED = {
+            childName: "{{ profile.child_name|escapejs }}",
+            preferredLanguage: "{{ profile.preferred_language|escapejs }}",
+            voiceEnabled: {{ profile.voice_enabled|yesno:"true,false" }},
+            sfxEnabled: {{ profile.sound_effects|yesno:"true,false" }},
+            musicEnabled: {{ profile.background_music|yesno:"true,false" }},
+            volume: {{ profile.volume|default:75 }}
+        };
+    </script>
+    <script src="{% static 'js/kflw_store.js' %}"></script>
+    <script src="{% static 'js/parents.js' %}"></script>
+</body>
+</html>

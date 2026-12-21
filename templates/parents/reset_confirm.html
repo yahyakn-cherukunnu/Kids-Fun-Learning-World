@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirm Reset | Parent Settings</title>
+    <link rel="stylesheet" href="{% static 'css/parents.css' %}">
+    {% include "partials/pwa_head.html" %}
+</head>
+<body class="parents-body">
+    <div class="parents-wrap">
+        <div class="parents-topbar">
+            <a href="{% url 'parents:index' %}" class="p-nav-btn">&larr; Back to Parent Settings</a>
+        </div>
+
+        <div class="p-card">
+            <div class="p-header">
+                <div>
+                    <h1 class="p-title">⚠️ Confirm Progress Reset</h1>
+                    <p class="p-subtitle">This will reset <strong>{{ profile.child_name }}</strong>'s stars (currently {{ profile.total_stars }}) back to 0.</p>
+                </div>
+            </div>
+
+            {% if messages %}
+                <div class="p-messages">
+                    {% for message in messages %}
+                        <div class="p-msg p-msg-{{ message.tags|default:'info' }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form method="post" class="form-grid" novalidate
+                  onsubmit="return confirm('Are you sure you want to reset all learning progress for {{ profile.child_name|escapejs }}?');">
+                {% csrf_token %}
+
+                <label class="confirm-check" for="{{ form.confirm_reset.id_for_label }}">
+                    {{ form.confirm_reset }}
+                    <span>{{ form.confirm_reset.label }}</span>
+                </label>
+                {% for err in form.confirm_reset.errors %}<p class="field-error">{{ err }}</p>{% endfor %}
+
+                <div class="field-group">
+                    <label class="field-label" for="{{ form.parent_password.id_for_label }}">Parent Password</label>
+                    {{ form.parent_password }}
+                    {% for err in form.parent_password.errors %}<p class="field-error">{{ err }}</p>{% endfor %}
+                </div>
+
+                <div class="p-actions">
+                    <button type="submit" class="p-btn p-btn-danger">Yes, Reset Progress</button>
+                    <a href="{% url 'parents:index' %}" class="p-nav-btn">Cancel</a>
+                </div>
+            </form>
+        </div>
+        {% include "partials/site_footer.html" %}
+    </div>
+</body>
+</html>

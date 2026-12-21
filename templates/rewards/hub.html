@@ -1,0 +1,139 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ ui_lang|default:'en' }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rewards &amp; Audio Settings | Kids Fun Learning World 🌈</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/rewards.css' %}">
+    {% include "partials/pwa_head.html" %}
+</head>
+<body class="rw-body">
+    <canvas id="celebrationCanvas" class="celebration-canvas" aria-hidden="true"></canvas>
+
+    <div class="rw-wrap">
+        <header class="rw-topbar">
+            <a href="{% url 'core:home' %}" class="rw-pill">&larr; Home</a>
+            <div class="rw-pill rw-total-stars">
+                <span>⭐</span>
+                <span id="totalStarsDisplay">{{ server_stars }}</span>
+                <span>Total Stars</span>
+            </div>
+        </header>
+
+        <!-- Hero Rewards Banner -->
+        <section class="rw-hero">
+            <div class="rw-trophy-icon" aria-hidden="true">🏆</div>
+            <h1 class="rw-title">{{ child_name }}'s Rewards &amp; Achievements</h1>
+            <p class="rw-subtitle">Collect shiny stars, unlock trophies, and customize voice &amp; sound settings!</p>
+            <div id="newBadgeBanner" class="new-badge-banner is-hidden" role="status" aria-live="polite"></div>
+        </section>
+
+        <!-- Progress Bars Across All Worlds -->
+        <section class="rw-card" aria-labelledby="progressHeading">
+            <h2 id="progressHeading" class="rw-section-title">📊 Learning Progress</h2>
+            <div class="progress-list">
+                <div class="progress-row">
+                    <div class="prog-head"><span>🔤 English Alphabet</span><span id="progAlphaText">0 / 26</span></div>
+                    <div class="prog-track"><div id="progAlphaBar" class="prog-fill fill-coral"></div></div>
+                </div>
+                <div class="progress-row">
+                    <div class="prog-head"><span>🔢 English Numbers</span><span id="progNumText">0 / 20</span></div>
+                    <div class="prog-track"><div id="progNumBar" class="prog-fill fill-sky"></div></div>
+                </div>
+                <div class="progress-row">
+                    <div class="prog-head"><span>🐾 Animal World</span><span id="progAnimalText">0 / 9</span></div>
+                    <div class="prog-track"><div id="progAnimalBar" class="prog-fill fill-orange"></div></div>
+                </div>
+                <div class="progress-row">
+                    <div class="prog-head"><span>🥕 Vegetable Game</span><span id="progVegText">0 / 12</span></div>
+                    <div class="prog-track"><div id="progVegBar" class="prog-fill fill-mint"></div></div>
+                </div>
+                <div class="progress-row">
+                    <div class="prog-head"><span>🌙 Arabic Learning</span><span id="progArabicText">0 / 10</span></div>
+                    <div class="prog-track"><div id="progArabicBar" class="prog-fill fill-grape"></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7 Achievements Grid -->
+        <section class="rw-card" aria-labelledby="achievementsHeading">
+            <h2 id="achievementsHeading" class="rw-section-title">🎖️ Achievements (7)</h2>
+            <div id="achievementsGrid" class="ach-grid"></div>
+        </section>
+
+        <!-- Common Audio Settings Panel -->
+        <section class="rw-card" aria-labelledby="audioHeading">
+            <h2 id="audioHeading" class="rw-section-title">🔊 Voice &amp; Sound Settings</h2>
+            <p class="rw-hint">Settings are saved in your browser and shared across all learning games.</p>
+
+            <div class="audio-toggles">
+                <button type="button" id="toggleVoiceBtn" class="audio-toggle-btn" aria-pressed="true">
+                    🗣️ Voice: ON
+                </button>
+                <button type="button" id="toggleSfxBtn" class="audio-toggle-btn" aria-pressed="true">
+                    🔔 Sound Effects: ON
+                </button>
+                <button type="button" id="toggleMusicBtn" class="audio-toggle-btn" aria-pressed="false">
+                    🎵 Background Music: OFF
+                </button>
+            </div>
+
+            <div class="volume-panel">
+                <div class="vol-head">
+                    <label for="volumeSlider">Master Volume</label>
+                    <span id="volumeLabel" class="vol-badge">75%</span>
+                </div>
+                <input type="range" id="volumeSlider" class="vol-slider" min="0" max="100" step="1" value="75">
+            </div>
+
+            <div class="voice-test-row">
+                <button type="button" id="testEnVoiceBtn" class="v-test-btn v-en">
+                    🇮🇳 Test English Voice
+                </button>
+                <button type="button" id="testArVoiceBtn" class="v-test-btn v-ar">
+                    🌙 Test Arabic Voice
+                </button>
+                <button type="button" id="replayLastVoiceBtn" class="v-test-btn v-replay">
+                    🔁 Replay Voice
+                </button>
+            </div>
+
+            <div id="voiceReportBox" class="voice-report">
+                Detecting browser voices...
+            </div>
+
+            <h3 class="sfx-subtitle">Preview Sound Effects (Real WAV Audio)</h3>
+            <div class="sfx-grid">
+                <button type="button" class="sfx-btn" data-sfx="correct">✅ Correct</button>
+                <button type="button" class="sfx-btn" data-sfx="incorrect">💛 Try Again</button>
+                <button type="button" class="sfx-btn" data-sfx="applause">👏 Applause</button>
+                <button type="button" class="sfx-btn" data-sfx="celebration">🎉 Celebration</button>
+                <button type="button" class="sfx-btn" data-sfx="sparkle">✨ Sparkle</button>
+                <button type="button" class="sfx-btn" data-sfx="star">⭐ Star</button>
+                <button type="button" class="sfx-btn" data-sfx="trophy">🏆 Trophy</button>
+            </div>
+        </section>
+        {% include "partials/site_footer.html" %}
+    </div>
+
+    <script>
+        window.REWARDS_CONFIG = {
+            childName: "{{ child_name|escapejs }}",
+            serverStars: {{ server_stars }},
+            alphabetMastered: {{ alpha_mastered }},
+            numbersMastered: {{ numbers_mastered }},
+            defaultVoiceEnabled: {{ audio_settings.voice_enabled|yesno:"true,false" }},
+            defaultSfxEnabled: {{ audio_settings.sound_effects|yesno:"true,false" }},
+            defaultMusicEnabled: {{ audio_settings.background_music|yesno:"true,false" }},
+            defaultVolume: {{ audio_settings.volume|default:75 }}
+        };
+    </script>
+    <script src="{% static 'js/kflw_store.js' %}"></script>
+    <script src="{% static 'js/kflw_audio.js' %}"></script>
+    <script src="{% static 'js/rewards.js' %}"></script>
+</body>
+</html>

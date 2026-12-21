@@ -1,0 +1,25 @@
+{
+    "name": "Kids Fun Learning World",
+    "short_name": "Kids Fun",
+    "description": "A colourful, playful learning app for children aged 3–6 featuring English alphabet, numbers, animals, vegetables, Arabic learning, and mixed quizzes.",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "any",
+    "theme_color": "#6f42ff",
+    "background_color": "#73d2ff",
+    "icons": [
+        {
+            "src": "/static/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/static/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}
