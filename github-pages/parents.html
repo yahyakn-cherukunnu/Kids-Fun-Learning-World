@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Settings | Kids Fun Learning World</title>
+    <link rel="stylesheet" href="css/parents.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6f42ff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Kids Fun">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function () {
+                navigator.serviceWorker.register("./sw.js").catch(function () {});
+            });
+        }
+    </script>
+</head>
+<body class="parents-body">
+    <div class="parents-wrap">
+        <div class="parents-topbar">
+            <a href="index.html" class="p-nav-btn">&larr; Back to Kids World</a>
+        </div>
+
+        <!-- Client-side Parent Gate (replaces server login on static GitHub Pages) -->
+        <section id="parentGateCard" class="p-card" aria-labelledby="gateHeading">
+            <div class="p-header">
+                <div>
+                    <h1 id="gateHeading" class="p-title">🔒 Parent Gate</h1>
+                    <p class="p-subtitle">Please solve this quick math question to enter Parent Settings.</p>
+                </div>
+            </div>
+            <div class="form-grid">
+                <div class="field-group">
+                    <label id="gateQuestion" class="field-label" for="gateAnswerInput">What is 5 + 4?</label>
+                    <input type="number" id="gateAnswerInput" class="form-input" placeholder="Enter answer">
+                    <p id="gateError" class="field-error" style="display:none;"></p>
+                </div>
+                <button type="button" id="gateUnlockBtn" class="p-btn p-btn-primary">Unlock Parent Settings</button>
+            </div>
+        </section>
+
+        <!-- Main Parent Settings Area -->
+        <div id="parentSettingsArea" style="display:none;">
+            <div id="lsMessageBox" class="p-messages" style="display:none;" aria-live="polite"></div>
+
+            <section class="p-card" aria-labelledby="profilesHeading">
+                <div class="p-header">
+                    <div>
+                        <h1 id="profilesHeading" class="p-title">👨‍👩‍👧 Child Profiles</h1>
+                        <p class="p-subtitle">Create, select, edit, or delete profiles. All settings, stars, achievements, and progress are saved separately in browser localStorage.</p>
+                    </div>
+                </div>
+                <div id="profilesList" class="profiles-list"></div>
+                <div class="field-group">
+                    <label class="field-label" for="newChildName">➕ Add a New Child Profile</label>
+                    <div class="add-profile-row">
+                        <input type="text" id="newChildName" class="form-input" maxlength="50" placeholder="Enter child's name (e.g. Amina)">
+                        <select id="newChildLang" class="form-select" aria-label="Preferred language">
+                            <option value="en">English</option>
+                            <option value="ar">Arabic (العربية)</option>
+                        </select>
+                        <button type="button" id="addProfileBtn" class="p-btn p-btn-save" style="flex:0 0 auto;">Add Profile</button>
+                    </div>
+                    <p id="addProfileError" class="field-error" style="display:none;"></p>
+                </div>
+            </section>
+
+            <div class="p-card">
+                <div class="p-header">
+                    <div>
+                        <h2 class="p-title">⚙️ Active Profile Settings</h2>
+                        <p class="p-subtitle">Editing settings for <strong id="activeChildTitle">Superstar</strong>.</p>
+                    </div>
+                    <div class="stars-badge">⭐ <span id="activeStarsCount">0</span> Stars</div>
+                </div>
+
+                <form id="settingsForm" class="form-grid" novalidate>
+                    <div class="field-group">
+                        <label class="field-label" for="id_child_name">👶 Child's Name</label>
+                        <input type="text" id="id_child_name" class="form-input" maxlength="50" autocomplete="off">
+                        <p class="field-help">Shown automatically on the homepage and across learning pages.</p>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="id_preferred_language">🌍 Preferred Language</label>
+                        <select id="id_preferred_language" class="form-select">
+                            <option value="en">English</option>
+                            <option value="ar">Arabic (العربية)</option>
+                        </select>
+                    </div>
+
+                    <div class="toggle-list">
+                        <div class="toggle-row">
+                            <div class="toggle-info"><strong>🎵 Background Music</strong><span>Play cheerful background tunes during games</span></div>
+                            <label class="toggle-switch" aria-label="Toggle Background Music"><input type="checkbox" id="id_background_music" class="toggle-input"><span class="toggle-track"></span></label>
+                        </div>
+                        <div class="toggle-row">
+                            <div class="toggle-info"><strong>🗣️ Voice Narration</strong><span>Read letters, numbers, and words out loud</span></div>
+                            <label class="toggle-switch" aria-label="Toggle Voice Narration"><input type="checkbox" id="id_voice_enabled" class="toggle-input"><span class="toggle-track"></span></label>
+                        </div>
+                        <div class="toggle-row">
+                            <div class="toggle-info"><strong>🔔 Sound Effects</strong><span>Play happy chimes when winning stars</span></div>
+                            <label class="toggle-switch" aria-label="Toggle Sound Effects"><input type="checkbox" id="id_sound_effects" class="toggle-input"><span class="toggle-track"></span></label>
+                        </div>
+                    </div>
+
+                    <div class="volume-box">
+                        <div class="volume-head"><label for="id_volume">🔊 Volume Control</label><span class="volume-value" id="volumeValue">75%</span></div>
+                        <input type="range" id="id_volume" class="volume-slider" min="0" max="100" step="1" value="75">
+                    </div>
+
+                    <div class="p-actions">
+                        <button type="submit" class="p-btn p-btn-save">💾 Save Settings</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="danger-zone">
+                <h2>🔄 Reset Active Profile Progress</h2>
+                <p>Resetting clears <strong id="resetChildName">Superstar</strong>'s stars, achievements, and learning progress back to 0. Confirmation is required.</p>
+                <div class="p-actions" style="margin-top:0.75rem;">
+                    <button type="button" id="resetLocalProgressBtn" class="p-btn p-btn-danger">Reset This Child's Progress</button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="kflw-site-footer" style="margin:2rem auto 0;max-width:960px;padding:1rem 1.25rem;border-radius:22px;background:rgba(255,255,255,0.86);border:3px solid #ffffff;box-shadow:0 8px 20px rgba(44,33,80,0.08);text-align:center;color:#3f3464;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.95rem;font-weight:700;line-height:1.6;">
+            <div>Developed by <strong>Yahya Cherukunnu</strong></div>
+            <div>Email: <a href="mailto:yahyakntrade@gmail.com" style="color:#5b21b6;text-decoration:none;font-weight:800;">yahyakntrade@gmail.com</a></div>
+        </footer>
+    </div>
+
+    <script src="js/kflw_store.js"></script>
+    <script src="js/parents.js"></script>
+</body>
+</html>

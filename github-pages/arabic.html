@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عالم التعلم العربي | Arabic Learning World 🌈</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/arabic.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6f42ff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Kids Fun">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function () {
+                navigator.serviceWorker.register("./sw.js").catch(function () {});
+            });
+        }
+    </script>
+</head>
+<body class="ar-body" dir="rtl">
+    <canvas id="celebrationCanvas" class="celebration-canvas" aria-hidden="true"></canvas>
+    <div class="ar-wrap">
+        <header class="ar-topbar">
+            <a href="index.html" class="ar-pill">الرئيسية &larr; <span class="en-sub">Home</span></a>
+            <div class="ar-stats">
+                <button type="button" id="voiceToggleBtn" class="ar-pill ar-voice-btn" aria-pressed="true">🗣️ الصوت: تشغيل</button>
+                <div class="ar-pill ar-stars" aria-label="Arabic Stars"><span aria-hidden="true">⭐</span><span id="arabicStarsCount">0</span></div>
+            </div>
+        </header>
+
+        <section class="ar-hero">
+            <h1 class="ar-title">🌙 عالم التعلم العربي</h1>
+            <p class="ar-subtitle">
+                مرحباً يا <strong id="arChildName">Superstar</strong>! تعلم الحروف والأرقام العربية بطريقة ممتعة
+                <span class="en-line">Learn all 28 Arabic letters &amp; numbers 1–20</span>
+            </p>
+            <div class="primary-tabs" role="tablist" aria-label="Arabic learning sections">
+                <button type="button" id="tabLetters" class="p-tab is-active" role="tab" aria-selected="true">أ ب ت الحروف العربية <span class="tab-en">(Letters 28)</span></button>
+                <button type="button" id="tabNumbers" class="p-tab" role="tab" aria-selected="false">١ ٢ ٣ الأرقام العربية <span class="tab-en">(Numbers 1–20)</span></button>
+            </div>
+            <div class="sub-tabs" role="tablist" aria-label="Mode">
+                <button type="button" id="subLearn" class="s-tab is-active" role="tab" aria-selected="true">📚 تعلّم (Learn)</button>
+                <button type="button" id="subQuiz" class="s-tab" role="tab" aria-selected="false">🎮 اختبار (Quiz)</button>
+            </div>
+            <div id="voiceNotice" class="voice-notice is-hidden" role="status" aria-live="polite"></div>
+        </section>
+
+        <main id="lettersLearnSection" class="ar-grid" aria-label="All 28 Arabic letters"></main>
+        <section id="numbersLearnSection" class="ar-grid is-hidden" aria-label="Arabic numbers 1 to 20"></section>
+
+        <section id="quizSection" class="ar-quiz-card is-hidden" aria-labelledby="quizPrompt">
+            <h2 id="quizPrompt" class="quiz-prompt">أين حرف أ؟</h2>
+            <p id="quizPromptEn" class="quiz-prompt-en">Where is the letter Alif?</p>
+            <div class="quiz-audio-row"><button type="button" id="quizReplayBtn" class="ar-btn-replay">🔊 إعادة الصوت / Replay Voice</button></div>
+            <div id="quizChoicesGrid" class="quiz-choices" role="group" aria-label="Quiz choices"></div>
+            <div id="quizFeedback" class="quiz-feedback is-hidden" aria-live="polite">
+                <div id="quizFeedbackAr" class="qf-ar"></div>
+                <div id="quizFeedbackEn" class="qf-en"></div>
+            </div>
+            <div class="quiz-next-wrap"><button type="button" id="quizNextBtn" class="ar-btn-next is-hidden">السؤال التالي / Next Question ➜</button></div>
+        </section>
+        <footer class="kflw-site-footer" style="margin:2rem auto 0;max-width:960px;padding:1rem 1.25rem;border-radius:22px;background:rgba(255,255,255,0.86);border:3px solid #ffffff;box-shadow:0 8px 20px rgba(44,33,80,0.08);text-align:center;color:#3f3464;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.95rem;font-weight:700;line-height:1.6;">
+            <div>Developed by <strong>Yahya Cherukunnu</strong></div>
+            <div>Email: <a href="mailto:yahyakntrade@gmail.com" style="color:#5b21b6;text-decoration:none;font-weight:800;">yahyakntrade@gmail.com</a></div>
+        </footer>
+    </div>
+
+    <script src="js/kflw_data.js"></script>
+    <script src="js/kflw_store.js"></script>
+    <script>
+        (function () {
+            const letters = window.KFLW_DATA.arabicLetters;
+            const numbers = window.KFLW_DATA.arabicNumbers;
+            const lettersGrid = document.getElementById("lettersLearnSection");
+            letters.forEach((item) => {
+                const card = document.createElement("article");
+                card.className = "ar-item-card";
+                card.dataset.type = "letter";
+                card.dataset.slug = item.slug;
+                card.style.setProperty("--accent", item.color);
+                card.innerHTML = `
+                    <div class="ar-glyph" role="button" tabindex="0" aria-label="${item.name_ar} - ${item.translit}">${item.letter}</div>
+                    <h2 class="ar-item-name">${item.name_ar}</h2>
+                    <div class="ar-item-en">${item.translit}</div>
+                    <div class="ar-example"><span class="ar-ex-emoji" aria-hidden="true">${item.emoji}</span><span>${item.example_ar}</span><span class="ar-ex-en">(${item.example_en})</span></div>
+                    <button type="button" class="ar-btn-speak" data-speak="${item.name_ar}، ${item.example_ar}">🔊 استمع / Replay</button>`;
+                lettersGrid.appendChild(card);
+            });
+            const numbersGrid = document.getElementById("numbersLearnSection");
+            numbers.forEach((num) => {
+                const card = document.createElement("article");
+                card.className = "ar-item-card";
+                card.dataset.type = "number";
+                card.dataset.value = num.value;
+                card.style.setProperty("--accent", num.color);
+                card.innerHTML = `
+                    <div class="ar-glyph ar-num-glyph" role="button" tabindex="0" aria-label="${num.name_ar} - ${num.word_en}">${num.arabic_num}</div>
+                    <h2 class="ar-item-name">${num.name_ar}</h2>
+                    <div class="ar-item-en">${num.value} &mdash; ${num.word_en}</div>
+                    <button type="button" class="ar-btn-speak" data-speak="${num.name_ar}">🔊 استمع / Replay</button>`;
+                numbersGrid.appendChild(card);
+            });
+            const profile = window.KFLWStore.getActiveProfile();
+            document.getElementById("arChildName").textContent = profile.name;
+            window.ARABIC_CONFIG = {
+                letters,
+                numbers,
+                defaultVoiceEnabled: profile.voiceEnabled,
+                defaultVolume: profile.volume
+            };
+        })();
+    </script>
+    <script src="js/arabic.js"></script>
+</body>
+</html>
