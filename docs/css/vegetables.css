@@ -1,0 +1,309 @@
+:root {
+    --font-display: "Fredoka", "Nunito", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Nunito", "Segoe UI", system-ui, sans-serif;
+    --ink: #2c2150;
+    --ink-soft: #524578;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body.veg-body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: linear-gradient(155deg, #8df5b2 0%, #fff3b0 48%, #ffd6a5 100%);
+    background-attachment: fixed;
+    padding: 0.9rem 0.9rem 3rem;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.celebration-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 60;
+}
+
+.veg-wrap {
+    position: relative;
+    z-index: 2;
+    max-width: 820px;
+    margin: 0 auto;
+    display: grid;
+    gap: 1.15rem;
+}
+
+.veg-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+}
+
+.v-stats {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+}
+
+.v-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 46px;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 0.96rem;
+    text-decoration: none;
+    color: var(--ink);
+    background: #ffffff;
+    border: 3px solid #ffffff;
+    box-shadow: 0 5px 0 rgba(70, 128, 92, 0.24), 0 10px 18px rgba(44, 33, 80, 0.12);
+    cursor: pointer;
+}
+
+.v-voice-toggle {
+    background: linear-gradient(180deg, #eef6ff 0%, #dbeafe 100%);
+    color: #1e40af;
+}
+
+.v-voice-toggle.is-off {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.v-stars {
+    background: linear-gradient(180deg, #fff176 0%, #ffc107 100%);
+    color: #5d3a00;
+    box-shadow: 0 5px 0 #d99b00, 0 10px 18px rgba(204, 139, 0, 0.24);
+}
+
+.veg-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: 5px solid #ffffff;
+    border-radius: 34px;
+    padding: 1.5rem 1.1rem 1.9rem;
+    text-align: center;
+    box-shadow: 0 14px 0 rgba(105, 178, 122, 0.36), 0 24px 42px rgba(44, 33, 80, 0.14);
+}
+
+.veg-greeting {
+    margin: 0 0 0.35rem;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #2f7a4d;
+}
+
+.veg-prompt {
+    margin: 0 0 0.95rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 4.8vw, 2.6rem);
+    font-weight: 900;
+    color: var(--ink);
+}
+
+.veg-audio-row {
+    margin-bottom: 1.3rem;
+}
+
+.v-btn-voice {
+    min-height: 50px;
+    padding: 0.65rem 1.45rem;
+    border-radius: 999px;
+    border: 3px solid #ffffff;
+    background: linear-gradient(180deg, #56ccff 0%, #1e9cff 100%);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.04rem;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #0f7cc4, 0 10px 18px rgba(15, 124, 196, 0.25);
+    transition: transform 0.14s ease;
+}
+
+.v-btn-voice:active {
+    transform: translateY(3px);
+}
+
+/* 4 Large Rounded Vegetable Buttons */
+.veg-choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.veg-choice-btn {
+    min-height: 162px;
+    padding: 1rem 0.65rem;
+    border-radius: 28px;
+    border: 5px solid #ffffff;
+    background: var(--choice-bg, #f0fdf4);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: 0 10px 0 rgba(44, 33, 80, 0.18), 0 14px 22px rgba(44, 33, 80, 0.12);
+    transition: transform 0.16s ease, opacity 0.2s ease;
+}
+
+.veg-choice-btn:active:not(:disabled) {
+    transform: translateY(4px) scale(0.97);
+}
+
+.veg-svg {
+    width: clamp(78px, 20vw, 108px);
+    height: clamp(78px, 20vw, 108px);
+    filter: drop-shadow(0 8px 10px rgba(44, 33, 80, 0.16));
+}
+
+.veg-choice-label {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--ink);
+}
+
+.veg-choice-btn.is-correct {
+    background: linear-gradient(180deg, #6ef2a8 0%, #20bf6b 100%);
+    box-shadow: 0 10px 0 #128744;
+    animation: happyBounce 0.55s ease;
+}
+
+.veg-choice-btn.is-correct .veg-choice-label {
+    color: #ffffff;
+}
+
+.veg-choice-btn.is-wrong {
+    opacity: 0.55;
+    animation: gentleShake 0.4s ease;
+}
+
+@keyframes happyBounce {
+    0%, 100% { transform: scale(1); }
+    40% { transform: translateY(-10px) scale(1.07); }
+    70% { transform: scale(0.98); }
+}
+
+@keyframes gentleShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+}
+
+.is-hidden {
+    display: none !important;
+}
+
+.veg-feedback {
+    margin: 1.3rem auto 0;
+    max-width: 600px;
+    padding: 0.95rem 1.15rem;
+    border-radius: 22px;
+    border: 4px solid #ffffff;
+    font-family: var(--font-display);
+}
+
+.veg-feedback.is-success {
+    background: linear-gradient(180deg, #d8fce8 0%, #a9f5cb 100%);
+    color: #0e6f3a;
+}
+
+.veg-feedback.is-try {
+    background: linear-gradient(180deg, #fff4d6 0%, #ffe099 100%);
+    color: #8c4d00;
+}
+
+.veg-feedback-title {
+    font-size: 1.55rem;
+    font-weight: 900;
+}
+
+.veg-feedback-text {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-top: 0.25rem;
+}
+
+.veg-reveal {
+    margin: 1.05rem auto 0;
+    max-width: 600px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 1rem 1.15rem;
+    border-radius: 26px;
+    background: linear-gradient(135deg, #fff9e6 0%, #ecfdf3 100%);
+    border: 4px solid #ffd93d;
+    animation: happyBounce 0.5s ease;
+}
+
+.veg-reveal-art .veg-svg {
+    width: 96px;
+    height: 96px;
+}
+
+.veg-reveal-name {
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 900;
+    color: #167a3f;
+}
+
+.veg-reveal-fact {
+    margin: 0.2rem 0 0;
+    font-weight: 700;
+    color: var(--ink-soft);
+}
+
+.veg-actions {
+    margin-top: 1.35rem;
+}
+
+.v-btn-next {
+    min-height: 56px;
+    padding: 0.85rem 2.2rem;
+    border-radius: 999px;
+    border: 4px solid #ffffff;
+    background: linear-gradient(180deg, #ff7f94 0%, #ff476f 100%);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 8px 0 #c92549, 0 14px 24px rgba(201, 37, 73, 0.28);
+}
+
+.v-btn-next:active {
+    transform: translateY(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .veg-choice-btn.is-correct,
+    .veg-choice-btn.is-wrong,
+    .veg-reveal {
+        animation: none !important;
+    }
+}

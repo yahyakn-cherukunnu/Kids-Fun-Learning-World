@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alphabet Game | Kids Fun Learning World 🌈</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/alphabet.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6f42ff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Kids Fun">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function () {
+                navigator.serviceWorker.register("./sw.js").catch(function () {});
+            });
+        }
+    </script>
+</head>
+<body class="alpha-body">
+    <canvas id="celebrationCanvas" class="celebration-canvas" aria-hidden="true"></canvas>
+    <div class="alpha-wrap">
+        <header class="alpha-topbar">
+            <a href="index.html" class="a-pill a-home">&larr; Home</a>
+            <div class="a-stats">
+                <div class="a-pill a-progress"><span aria-hidden="true">🔤</span><span id="masteredCount">0</span> / 26</div>
+                <a href="rewards.html" class="a-pill a-stars" aria-label="Total Stars"><span aria-hidden="true">⭐</span><span id="totalStars">0</span></a>
+            </div>
+        </header>
+
+        <main class="alpha-card">
+            <p class="alpha-greeting">Let's play, <strong id="alphaChildName">Superstar</strong>! 🌈</p>
+            <h1 id="questionPrompt" class="alpha-prompt">Can you find the letter A?</h1>
+            <div class="alpha-audio-row">
+                <button type="button" id="speakPromptBtn" class="a-btn-voice">🔊 Hear Question</button>
+            </div>
+            <div id="choicesGrid" class="choices-grid" role="group" aria-label="Answer choices"></div>
+            <div id="feedbackBox" class="feedback-box is-hidden" aria-live="polite">
+                <div id="feedbackTitle" class="feedback-title"></div>
+                <div id="feedbackText" class="feedback-text"></div>
+            </div>
+            <div id="revealCard" class="reveal-card is-hidden">
+                <div id="revealEmoji" class="reveal-emoji" aria-hidden="true"></div>
+                <div class="reveal-info">
+                    <div id="revealLetters" class="reveal-letters"></div>
+                    <div id="revealWord" class="reveal-word"></div>
+                </div>
+                <button type="button" id="replayWordBtn" class="a-btn-replay">🔊 Say Word</button>
+            </div>
+            <div class="alpha-actions">
+                <button type="button" id="nextQuestionBtn" class="a-btn-next is-hidden">Next Question ➜</button>
+            </div>
+        </main>
+        <footer class="kflw-site-footer" style="margin:2rem auto 0;max-width:960px;padding:1rem 1.25rem;border-radius:22px;background:rgba(255,255,255,0.86);border:3px solid #ffffff;box-shadow:0 8px 20px rgba(44,33,80,0.08);text-align:center;color:#3f3464;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.95rem;font-weight:700;line-height:1.6;">
+            <div>Developed by <strong>Yahya Cherukunnu</strong></div>
+            <div>Email: <a href="mailto:yahyakntrade@gmail.com" style="color:#5b21b6;text-decoration:none;font-weight:800;">yahyakntrade@gmail.com</a></div>
+        </footer>
+    </div>
+
+    <script src="js/kflw_data.js"></script>
+    <script src="js/kflw_store.js"></script>
+    <script src="js/kflw_audio.js"></script>
+    <script src="js/alphabet.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Kids Challenge | Kids Fun Learning World 🌈</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/quizzes.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6f42ff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Kids Fun">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function () {
+                navigator.serviceWorker.register("./sw.js").catch(function () {});
+            });
+        }
+    </script>
+</head>
+<body class="qz-body">
+    <canvas id="celebrationCanvas" class="celebration-canvas" aria-hidden="true"></canvas>
+    <div id="balloonsLayer" class="balloons-layer is-hidden" aria-hidden="true">
+        <div class="c-balloon cb-1"></div><div class="c-balloon cb-2"></div><div class="c-balloon cb-3"></div><div class="c-balloon cb-4"></div><div class="c-balloon cb-5"></div>
+    </div>
+
+    <div class="qz-wrap">
+        <header class="qz-topbar">
+            <a href="index.html" class="q-pill">&larr; Home</a>
+            <div class="q-top-stats">
+                <button type="button" id="voiceToggleBtn" class="q-pill q-voice-btn" aria-pressed="true">🗣️ Voice: ON</button>
+                <div class="q-pill q-stars" aria-label="Total Accumulated Stars"><span>⭐</span><span id="topStarsCount">0</span></div>
+            </div>
+        </header>
+
+        <section id="setupScreen" class="qz-card qz-setup">
+            <div class="hero-emoji-row" aria-hidden="true">🏆 🌈 ⭐</div>
+            <h1 class="qz-title">Super Kids Challenge</h1>
+            <p class="qz-subtitle">
+                Mix of English ABCs, Numbers, Animal Sounds, Vegetables, Arabic Letters &amp; Arabic Numbers!
+                <span class="bank-pill"><span id="bankCountLabel">115</span> questions ready</span>
+            </p>
+            <h2 class="setup-heading">Choose Your Challenge Length</h2>
+            <div class="length-grid">
+                <button type="button" class="length-card lc-quick" data-length="5"><span class="lc-num">5</span><span class="lc-title">Quick Challenge</span><span class="lc-sub">5 fun questions</span></button>
+                <button type="button" class="length-card lc-fun" data-length="10"><span class="lc-num">10</span><span class="lc-title">Fun Challenge</span><span class="lc-sub">10 mixed questions</span></button>
+                <button type="button" class="length-card lc-super" data-length="20"><span class="lc-num">20</span><span class="lc-title">Super Challenge</span><span class="lc-sub">20 superstar questions</span></button>
+            </div>
+        </section>
+
+        <section id="quizScreen" class="qz-card is-hidden" aria-live="polite">
+            <div class="score-strip">
+                <div class="score-chip">Q <strong id="qCurrent">1</strong>/<strong id="qTotal">5</strong></div>
+                <div class="score-chip chip-ok">✅ <strong id="qCorrect">0</strong></div>
+                <div class="score-chip chip-bad">❌ <strong id="qIncorrect">0</strong></div>
+                <div class="score-chip chip-score">🎯 Score: <strong id="qScore">0</strong></div>
+                <div class="score-chip chip-star">⭐ <strong id="qStars">0</strong></div>
+            </div>
+            <div class="q-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="qProgressBar" class="q-progress-fill"></div></div>
+            <div id="qCategoryBadge" class="q-category-badge">Category</div>
+            <h2 id="qPrompt" class="q-prompt">Question</h2>
+            <div class="q-audio-row">
+                <button type="button" id="qReplayBtn" class="q-btn-voice">🔊 Replay Voice</button>
+                <button type="button" id="qAnimalSoundBtn" class="q-btn-animal is-hidden">🐾 Play Animal Sound</button>
+            </div>
+            <div id="qChoicesGrid" class="q-choices" role="group" aria-label="Answer choices"></div>
+            <div id="qFeedback" class="q-feedback is-hidden"><div id="qFeedbackTitle" class="qf-title"></div><div id="qFeedbackText" class="qf-text"></div></div>
+            <div class="q-next-wrap"><button type="button" id="qNextBtn" class="q-btn-next is-hidden">Next Question ➜</button></div>
+        </section>
+
+        <section id="resultScreen" class="qz-card result-card is-hidden" aria-labelledby="celebHeading">
+            <div class="happy-animals" aria-hidden="true">
+                <span class="ha-item ha-1">🦁</span><span class="ha-item ha-2">🐰</span><span class="ha-item ha-trophy">🏆</span><span class="ha-item ha-3">🐻</span><span class="ha-item ha-4">🐘</span>
+            </div>
+            <h2 id="celebHeading" class="celeb-title">🎉 Grand Celebration! 🎉</h2>
+            <p id="celebMessage" class="celeb-message"></p>
+            <div class="celeb-voice-row"><button type="button" id="replayCelebVoiceBtn" class="q-btn-voice">🔊 Replay Voice</button></div>
+            <div class="result-stats-grid">
+                <div class="r-stat"><span class="r-label">Child's Name</span><strong id="rChildName">Superstar</strong></div>
+                <div class="r-stat"><span class="r-label">Total Questions</span><strong id="rTotal">0</strong></div>
+                <div class="r-stat r-ok"><span class="r-label">Correct</span><strong id="rCorrect">0</strong></div>
+                <div class="r-stat r-bad"><span class="r-label">Incorrect</span><strong id="rIncorrect">0</strong></div>
+                <div class="r-stat r-pct"><span class="r-label">Final Score</span><strong id="rPercent">0%</strong></div>
+                <div class="r-stat r-star"><span class="r-label">Stars Earned</span><strong id="rQuizStars">0</strong></div>
+                <div class="r-stat r-star"><span class="r-label">Total Stars</span><strong id="rTotalStars">0</strong></div>
+            </div>
+            <div class="r-achievements-box">
+                <h3 class="r-ach-title">🏅 Achievements Earned</h3>
+                <div id="rBadgesList" class="r-badges-list"></div>
+            </div>
+            <div class="result-actions">
+                <button type="button" id="playAgainBtn" class="r-btn r-btn-play">🔄 Play Again</button>
+                <button type="button" id="replayCelebBtn" class="r-btn r-btn-celeb">🎆 Replay Celebration</button>
+                <a href="index.html" class="r-btn r-btn-home">🏠 Return Home</a>
+            </div>
+        </section>
+        <footer class="kflw-site-footer" style="margin:2rem auto 0;max-width:960px;padding:1rem 1.25rem;border-radius:22px;background:rgba(255,255,255,0.86);border:3px solid #ffffff;box-shadow:0 8px 20px rgba(44,33,80,0.08);text-align:center;color:#3f3464;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.95rem;font-weight:700;line-height:1.6;">
+            <div>Developed by <strong>Yahya Cherukunnu</strong></div>
+            <div>Email: <a href="mailto:yahyakntrade@gmail.com" style="color:#5b21b6;text-decoration:none;font-weight:800;">yahyakntrade@gmail.com</a></div>
+        </footer>
+    </div>
+
+    <script src="js/kflw_data.js"></script>
+    <script src="js/kflw_store.js"></script>
+    <script>
+        (function () {
+            const profile = window.KFLWStore.getActiveProfile();
+            const bank = window.KFLW_DATA.questionBank;
+            document.getElementById("bankCountLabel").textContent = bank.length;
+            window.CHALLENGE_CONFIG = {
+                questionBank: bank,
+                savedChildName: profile.name,
+                serverStars: 0,
+                defaultVoiceEnabled: profile.voiceEnabled,
+                defaultSfxEnabled: profile.sfxEnabled,
+                defaultVolume: profile.volume
+            };
+        })();
+    </script>
+    <script src="js/kflw_audio.js"></script>
+    <script src="js/quizzes.js"></script>
+</body>
+</html>

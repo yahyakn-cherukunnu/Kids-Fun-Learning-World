@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kids Fun Learning World 🌈</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6f42ff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Kids Fun">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", function () {
+                navigator.serviceWorker.register("./sw.js").catch(function () {});
+            });
+        }
+    </script>
+</head>
+<body class="kids-world-body" dir="ltr">
+    <div class="rainbow-arc" aria-hidden="true"></div>
+    <div class="sky-stage" aria-hidden="true">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <div class="balloon balloon-1"></div>
+        <div class="balloon balloon-2"></div>
+        <div class="balloon balloon-3"></div>
+        <div class="balloon balloon-4"></div>
+        <span class="sky-star star-1">⭐</span>
+        <span class="sky-star star-2">✨</span>
+        <span class="sky-star star-3">🌟</span>
+        <span class="sky-star star-4">⭐</span>
+        <span class="sky-star star-5">✨</span>
+        <span class="sky-star star-6">🌟</span>
+        <div class="bubble bubble-1"></div>
+        <div class="bubble bubble-2"></div>
+        <div class="bubble bubble-3"></div>
+        <div class="bubble bubble-4"></div>
+        <div class="bubble bubble-5"></div>
+    </div>
+
+    <div class="world-wrapper">
+        <header class="top-bar">
+            <a href="rewards.html" class="pill-3d stars-pill" aria-label="Total Stars">
+                <span class="stars-icon" aria-hidden="true">⭐</span>
+                <span id="homeStarsLabel">Total Stars</span>
+                <span class="stars-count" id="homeStarsCount">0</span>
+            </a>
+
+            <div class="top-bar-group">
+                <nav class="lang-switch" aria-label="Language selection">
+                    <button type="button" id="langBtnEn" class="lang-btn is-active" aria-pressed="true">EN</button>
+                    <button type="button" id="langBtnAr" class="lang-btn" lang="ar" dir="rtl" aria-pressed="false">العربية</button>
+                </nav>
+
+                <a href="parents.html" class="pill-3d parent-pill">
+                    <span aria-hidden="true">⚙️</span>
+                    <span id="homeParentLabel">Parent Settings</span>
+                </a>
+            </div>
+        </header>
+
+        <main>
+            <section class="hero-card" aria-labelledby="hero-heading">
+                <div class="hero-animals-row" aria-hidden="true">
+                    <svg class="mascot-svg mascot-bear" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                        <defs><radialGradient id="bearFur" cx="40%" cy="32%" r="68%"><stop offset="0%" stop-color="#f2b880"/><stop offset="70%" stop-color="#c97b3c"/><stop offset="100%" stop-color="#9e5620"/></radialGradient></defs>
+                        <circle cx="30" cy="34" r="18" fill="#c97b3c" stroke="#fff" stroke-width="4"/><circle cx="30" cy="34" r="9" fill="#ffd8b1"/>
+                        <circle cx="90" cy="34" r="18" fill="#c97b3c" stroke="#fff" stroke-width="4"/><circle cx="90" cy="34" r="9" fill="#ffd8b1"/>
+                        <circle cx="60" cy="64" r="42" fill="url(#bearFur)" stroke="#fff" stroke-width="4"/><ellipse cx="60" cy="76" rx="20" ry="15" fill="#ffe4c4"/>
+                        <ellipse cx="60" cy="68" rx="8" ry="6" fill="#3b2618"/><circle cx="57" cy="66" r="2.2" fill="#fff" opacity="0.8"/>
+                        <circle cx="44" cy="56" r="6" fill="#2c2150"/><circle cx="42" cy="54" r="2.2" fill="#fff"/>
+                        <circle cx="76" cy="56" r="6" fill="#2c2150"/><circle cx="74" cy="54" r="2.2" fill="#fff"/>
+                        <ellipse cx="34" cy="70" rx="7" ry="4.5" fill="#ff8fa3" opacity="0.65"/><ellipse cx="86" cy="70" rx="7" ry="4.5" fill="#ff8fa3" opacity="0.65"/>
+                        <path d="M51 77 Q60 85 69 77" fill="none" stroke="#3b2618" stroke-width="3.5" stroke-linecap="round"/>
+                    </svg>
+                    <svg class="mascot-svg mascot-bunny" viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">
+                        <defs><radialGradient id="bunnyFur" cx="38%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="68%" stop-color="#ffe6f4"/><stop offset="100%" stop-color="#f7b6d8"/></radialGradient></defs>
+                        <ellipse cx="42" cy="34" rx="13" ry="28" fill="url(#bunnyFur)" stroke="#fff" stroke-width="4" transform="rotate(-10 42 34)"/><ellipse cx="42" cy="35" rx="6" ry="18" fill="#ff9ebb" transform="rotate(-10 42 35)"/>
+                        <ellipse cx="78" cy="34" rx="13" ry="28" fill="url(#bunnyFur)" stroke="#fff" stroke-width="4" transform="rotate(10 78 34)"/><ellipse cx="78" cy="35" rx="6" ry="18" fill="#ff9ebb" transform="rotate(10 78 35)"/>
+                        <circle cx="60" cy="76" r="41" fill="url(#bunnyFur)" stroke="#fff" stroke-width="4"/>
+                        <circle cx="44" cy="68" r="6.5" fill="#2c2150"/><circle cx="42" cy="66" r="2.4" fill="#fff"/>
+                        <circle cx="76" cy="68" r="6.5" fill="#2c2150"/><circle cx="74" cy="66" r="2.4" fill="#fff"/>
+                        <ellipse cx="60" cy="80" rx="6" ry="4.5" fill="#ff5d9e"/>
+                        <ellipse cx="33" cy="81" rx="8" ry="5" fill="#ff9ebb" opacity="0.65"/><ellipse cx="87" cy="81" rx="8" ry="5" fill="#ff9ebb" opacity="0.65"/>
+                        <path d="M51 89 Q60 97 69 89" fill="none" stroke="#6d3a5c" stroke-width="3.5" stroke-linecap="round"/>
+                    </svg>
+                    <svg class="mascot-svg mascot-fox" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                        <defs><radialGradient id="foxFur" cx="40%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffbe6b"/><stop offset="68%" stop-color="#ff7f2a"/><stop offset="100%" stop-color="#d65008"/></radialGradient></defs>
+                        <polygon points="22,52 30,14 54,34" fill="url(#foxFur)" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+                        <polygon points="98,52 90,14 66,34" fill="url(#foxFur)" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+                        <polygon points="29,44 33,24 46,35" fill="#3b2618"/><polygon points="91,44 87,24 74,35" fill="#3b2618"/>
+                        <ellipse cx="60" cy="68" rx="44" ry="38" fill="url(#foxFur)" stroke="#fff" stroke-width="4"/>
+                        <path d="M18,70 Q42,60 60,98 Q78,60 102,70 Q94,104 60,104 Q26,104 18,70 Z" fill="#fff7ee"/>
+                        <circle cx="43" cy="60" r="6" fill="#2c2150"/><circle cx="41" cy="58" r="2.2" fill="#fff"/>
+                        <circle cx="77" cy="60" r="6" fill="#2c2150"/><circle cx="75" cy="58" r="2.2" fill="#fff"/>
+                        <ellipse cx="60" cy="76" rx="7" ry="5" fill="#2c2150"/><circle cx="58" cy="74" r="2" fill="#fff" opacity="0.8"/>
+                        <path d="M52 84 Q60 91 68 84" fill="none" stroke="#3b2618" stroke-width="3.2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <h1 id="hero-heading" class="hero-title">
+                    <span class="hero-word hw-1">KIDS</span>
+                    <span class="hero-word hw-2">FUN</span>
+                    <span class="hero-word hw-3">LEARNING</span>
+                    <span class="hero-word hw-4">WORLD</span>
+                    <span class="hero-rainbow-emoji" aria-hidden="true">🌈</span>
+                </h1>
+
+                <p id="homeGreeting" class="hero-subtitle">Hello, little superstar! Let's play and learn!</p>
+
+                <div class="hero-actions">
+                    <a href="alphabet.html" class="btn-start-learning">
+                        <span aria-hidden="true">🚀</span>
+                        <span id="homeStartLabel">START LEARNING</span>
+                    </a>
+                </div>
+            </section>
+
+            <section aria-labelledby="worlds-heading">
+                <h2 id="worlds-heading" class="section-heading">Choose Your Learning Adventure!</h2>
+                <div class="cards-grid">
+                    <a href="alphabet.html" class="learning-card card-alphabet">
+                        <svg class="card-illustration" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="12" y="18" width="54" height="54" rx="14" fill="#ffe066" stroke="#fff" stroke-width="4" transform="rotate(-8 39 45)"/><text x="39" y="57" text-anchor="middle" font-family="Fredoka, Arial, sans-serif" font-weight="900" font-size="34" fill="#d62851" transform="rotate(-8 39 45)">A</text><rect x="54" y="42" width="54" height="54" rx="14" fill="#56ccff" stroke="#fff" stroke-width="4" transform="rotate(8 81 69)"/><text x="81" y="81" text-anchor="middle" font-family="Fredoka, Arial, sans-serif" font-weight="900" font-size="34" fill="#ffffff" transform="rotate(8 81 69)">B</text><circle cx="94" cy="24" r="10" fill="#fff"/><text x="94" y="29" text-anchor="middle" font-family="Fredoka, Arial, sans-serif" font-weight="900" font-size="14" fill="#ff476f">C</text></svg>
+                        <h3 id="c1Title" class="card-title">English Alphabet</h3>
+                        <p id="c1Desc" class="card-desc">Learn ABC letters, sounds, and words</p>
+                        <span class="card-play-pill">Let's Go ▶</span>
+                    </a>
+                    <a href="numbers.html" class="learning-card card-numbers">
+                        <svg class="card-illustration" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="38" cy="48" r="24" fill="#ffde59" stroke="#fff" stroke-width="4"/><text x="38" y="60" text-anchor="middle" font-family="Fredoka, Arial, sans-serif" font-weight="900" font-size="32" fill="#e06f00">1</text><circle cx="82" cy="42" r="22" fill="#ff7b93" stroke="#fff" stroke-width="4"/><text x="82" y="53" text-anchor="middle" font-family="Fredoka, Arial, sans-serif" font-weight="900" font-size="28" fill="#ffffff">2</text><circle cx="62" cy="82" r="26" fill="#2ed573" stroke="#fff" stroke-width="4"/><text x="62" y="94" text-anchor="middle" font-family="Fredoka, Arial, sans-serif" font-weight="900" font-size="34" fill="#ffffff">3</text></svg>
+                        <h3 id="c2Title" class="card-title">English Numbers</h3>
+                        <p id="c2Desc" class="card-desc">Count, tap, and play with 123 numbers</p>
+                        <span class="card-play-pill">Let's Go ▶</span>
+                    </a>
+                    <a href="animals.html" class="learning-card card-animals">
+                        <svg class="card-illustration" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="#b84c00" stroke="#fff" stroke-width="4"/><circle cx="60" cy="62" r="32" fill="#ffe066" stroke="#fff" stroke-width="3"/><circle cx="36" cy="36" r="10" fill="#ffd166" stroke="#b84c00" stroke-width="3"/><circle cx="84" cy="36" r="10" fill="#ffd166" stroke="#b84c00" stroke-width="3"/><circle cx="48" cy="56" r="5.5" fill="#2c2150"/><circle cx="46" cy="54" r="2" fill="#fff"/><circle cx="72" cy="56" r="5.5" fill="#2c2150"/><circle cx="70" cy="54" r="2" fill="#fff"/><ellipse cx="60" cy="67" rx="7" ry="5" fill="#7a3200"/><path d="M51 76 Q60 83 69 76" fill="none" stroke="#7a3200" stroke-width="3.5" stroke-linecap="round"/></svg>
+                        <h3 id="c3Title" class="card-title">Animals</h3>
+                        <p id="c3Desc" class="card-desc">Meet cute animals and hear their sounds</p>
+                        <span class="card-play-pill">Let's Go ▶</span>
+                    </a>
+                    <a href="vegetables.html" class="learning-card card-vegetables">
+                        <svg class="card-illustration" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M44 38 C52 14, 70 16, 62 40" fill="#20bf6b" stroke="#fff" stroke-width="3"/><path d="M54 38 C72 16, 86 24, 66 44" fill="#2ed573" stroke="#fff" stroke-width="3"/><path d="M36 46 Q60 28 84 48 L64 102 Q60 110 54 102 Z" fill="#ff8c24" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><circle cx="52" cy="62" r="4" fill="#2c2150"/><circle cx="68" cy="62" r="4" fill="#2c2150"/><path d="M54 72 Q60 77 66 72" fill="none" stroke="#7a3200" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="82" r="18" fill="#ff476f" stroke="#fff" stroke-width="3.5"/><path d="M24 64 L28 58 L32 64" fill="none" stroke="#20bf6b" stroke-width="4" stroke-linecap="round"/></svg>
+                        <h3 id="c4Title" class="card-title">Vegetables</h3>
+                        <p id="c4Desc" class="card-desc">Explore yummy and healthy veggies</p>
+                        <span class="card-play-pill">Let's Go ▶</span>
+                    </a>
+                    <a href="arabic.html" class="learning-card card-arabic">
+                        <svg class="card-illustration" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="16" y="18" width="88" height="84" rx="24" fill="#fff8e1" stroke="#fff" stroke-width="5"/><text x="60" y="76" text-anchor="middle" font-family="Cairo, Arial, sans-serif" font-weight="900" font-size="56" fill="#6929cc">أ</text><circle cx="96" cy="24" r="12" fill="#ffd93d" stroke="#fff" stroke-width="3"/><text x="96" y="29" text-anchor="middle" font-size="13">🌙</text></svg>
+                        <h3 id="c5Title" class="card-title">Arabic Learning</h3>
+                        <p id="c5Desc" class="card-desc">Discover Arabic letters and first words</p>
+                        <span class="card-play-pill">Let's Go ▶</span>
+                    </a>
+                    <a href="quizzes.html" class="learning-card card-quizzes">
+                        <svg class="card-illustration" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M36 28 H84 V56 C84 74 72 82 60 82 C48 82 36 74 36 56 Z" fill="#ffd93d" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M36 36 C20 36 20 58 36 58" fill="none" stroke="#ffd93d" stroke-width="7" stroke-linecap="round"/><path d="M84 36 C100 36 100 58 84 58" fill="none" stroke="#ffd93d" stroke-width="7" stroke-linecap="round"/><rect x="52" y="82" width="16" height="14" rx="4" fill="#ffbe0b" stroke="#fff" stroke-width="3"/><rect x="38" y="94" width="44" height="12" rx="6" fill="#ff9f1c" stroke="#fff" stroke-width="3"/><text x="60" y="64" text-anchor="middle" font-size="28">⭐</text></svg>
+                        <h3 id="c6Title" class="card-title">Quiz Time</h3>
+                        <p id="c6Desc" class="card-desc">Fun challenges to win shiny stars!</p>
+                        <span class="card-play-pill">Let's Go ▶</span>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <nav class="world-footer" aria-label="Quick links">
+            <div class="footer-links">
+                <a id="fRewards" href="rewards.html">Rewards &amp; Stars</a>
+                <a id="fParents" href="parents.html">Parents Zone</a>
+                <a id="fQuizzes" href="quizzes.html">Quizzes</a>
+            </div>
+        </nav>
+        <footer class="kflw-site-footer" style="margin:2rem auto 0;max-width:960px;padding:1rem 1.25rem;border-radius:22px;background:rgba(255,255,255,0.86);border:3px solid #ffffff;box-shadow:0 8px 20px rgba(44,33,80,0.08);text-align:center;color:#3f3464;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:0.95rem;font-weight:700;line-height:1.6;">
+            <div>Developed by <strong>Yahya Cherukunnu</strong></div>
+            <div>Email: <a href="mailto:yahyakntrade@gmail.com" style="color:#5b21b6;text-decoration:none;font-weight:800;">yahyakntrade@gmail.com</a></div>
+        </footer>
+    </div>
+
+    <script src="js/kflw_store.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>
